@@ -1,7 +1,7 @@
 # FishSET Developer Notes
 
 ## 1. Release versions
-Use the [semantic versioning system](https://semver.org/) for numbering releases and follow the "v.X.Y.Z" format.
+Use the [semantic versioning system](https://semver.org/) for numbering releases and follow the "v.X.Y.Z" format. Updating the version will update the compiled package files that users can download and run location installations of FishSET.
 
 ## 2. Deploy github-pages
 Follow the steps below to re-deploy the [FishSET website](https://noaa-nwfsc.github.io/FishSET/):
