@@ -1,4 +1,0 @@
-# Overview
-This chapter describes how to install the software and R packages (bundled sets of code) necessary to load the FishSET R package. A minimal set of functions are shown to demonstrate how to use FishSET in the R console and in the FishSET GUI. R and RStudio must be installed (see [The Installing R and RStudio](https://docs.google.com/document/d/1p8mK65uG8yp-HbzCeBgtO0q6DSpKV1Zyk_ucNskt5ug/edit#heading=h.niosefd35jvc) section in the [Appendix](https://docs.google.com/document/d/1p8mK65uG8yp-HbzCeBgtO0q6DSpKV1Zyk_ucNskt5ug/edit#heading=h.xse4j033aliz) for how to do this).
-
-# Install software
