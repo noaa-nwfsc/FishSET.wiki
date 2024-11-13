@@ -27,3 +27,5 @@ f. In the 'gh-pages' branch, there is another 'index.html' file in the main fold
 g. In the 'pkgdown.yml' file, add a line for the FishSET User Manual above the function list:
 
 ```FishSET_User_Manual: FishSET_User_Manual.html```
+
+h. Push these changes to the remote 'gh-pages' branch. Check that the website was updated.
