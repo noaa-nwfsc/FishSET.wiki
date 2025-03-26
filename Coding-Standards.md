@@ -4,4 +4,42 @@ This is a set of coding standards to follow to ensure that FishSET is well-organ
 
 ## 1. Consistent Naming Conventions
 - Variables: use snake_case across the entire app (example: ```user_input```). DONOT use camelCase for variables.
-- UI elements: Name UI components using a prefix to indicate the type of element. For example, ```input_name``` or ```output_plot```.
+- UI elements: name UI components using a prefix to indicate the type of element. For example, ```input_name``` or ```output_plot```.
+- Reactive variables: name them starting with ```reactive_``` (example: ```reactive_data```).
+
+## 2. Code Modularity
+- Modularize logic: break code into small, reusable functions, especially if logic is reused across different parts of the app. For example, move data preprocessing into its own function in a separate R script in the ```/R``` folder.
+- Use shiny modules: Split the UI and server logic into Shiny modules. This improves scalability, reusability, and maintainability. For example, ```mod_input_ui```, ```mod_input_server```.
+
+## 3. Reactive Programming Best Practices
+- Minimize reactivity: keep the number of reactive expressions (```reactive()```, ```observe()```, ```observeEvent()```) to a minimum to avoid performance issues.
+- Avoid nested reactivity (if possible): if a reactive value depends on other reactive values, try to simplify the hierarchy of dependencies to reduce complexity.
+- Use ```req()```: always check for the presence of input values using ```req()``` in server-side logic to ensure that no invalid inputs are processed.
+
+## 4. UI Design
+- Use ```fluidPage``` and ```fluidRow```: make the UI responsive with ```fluidPage()``` and ```fluidRow()``` with columns to ensure proper layout in different screen sizes.
+- Keep UI clean and minimal: avoid overloading the user interface with too many elements. Only include essential inputs, outputs, and information.
+- Use appropriate UI elements: choose the right UI element for the task. For example, UI input categories.
+
+## 5. Performance Optimization
+- Use ```session$onSessionEnded()```: clean up any long-running processes or background tasks when the session ends.
+- Use ```shinyjs``` or ```shinybusy``` for asynchronous operations: for better user experience, indicate busy states or process long-running tasks in the background.
+- Caching and memorization: use ```reactiveCache``` or similar strategies to cache expensive operations when the input parameters have not changed.
+- Avoid unnecessary ```render``` calls: don't wrap ```render*``` functions around things that don't need to be reactive, like static text.
+
+## 6. Code Documentation and Comments
+- Document your code: user clear and concise comments to explain sections of code, especially for complex logic. Use roxygen-style documentation for functions in separate files.
+- Describe inputs/outputs: for each reactive input or output, make sure to describe what it does, and document the expected input and output types.
+
+## 7. Use of Packages
+- Use ```bslib``` for improved UI: use the ```bslib``` package for more polished user interfaces.
+- Use ```shinytest``` to testing: write unit tests for Shiny app with the ```shinytest``` package to ensure the app works as expected.
+
+## 8. Error Handling
+- Use ```tryCatch()```: when there is a chance that an error might occur (e.g., data loading or processing), use the ```tryCatch()``` function to handle errors.
+- Custom error messages: provide clear, user-friendly error messages in the UI for cases where things go wrong (e.g., when inputs are invalid).
+
+## 9. Version Control
+- Use Git: this is essential for collaboration, tracking changes, and maintaining the app over time. Try to keep pull requests to a manageable size. If the changes made in a pull request are extensive it can be difficult to review. In this case, break up the pull request/issue into smaller sections.
+- Use ```.gitignore```: avoid committing large or unnecessary files like data files or temporary files created during development by adding them to ```.gitignore```.
+
