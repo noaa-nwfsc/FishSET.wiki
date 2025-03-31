@@ -5,7 +5,8 @@ This is a set of coding standards to follow to ensure that FishSET is well-organ
 ## 1. Consistent Naming Conventions
 - Variables: use snake_case across the entire app (example: ```user_input```). DONOT use camelCase for variables.
 - UI elements: name UI components using a prefix to indicate the type of element. For example, ```input_name``` or ```output_plot```.
-- Reactive variables: name them starting with ```rv_``` (example: ```rv_data```).
+- Reactive variables: name with prefix ```rv_``` (example: ```rv_data```).
+- Buttons: name buttons with suffix ```_btn``` (example: ```run_model_btn```).
 
 ## 2. Code Modularity
 - Modularize logic: break code into small, reusable functions, especially if logic is reused across different parts of the app. For example, move data preprocessing into its own function in a separate R script in the ```/R``` folder.
