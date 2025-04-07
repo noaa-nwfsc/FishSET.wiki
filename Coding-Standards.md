@@ -7,6 +7,7 @@ This is a set of coding standards to follow to ensure that FishSET is well-organ
 - UI elements: name UI components using a prefix to indicate the type of element. For example, ```input_name``` or ```output_plot```.
 - Reactive variables: name with prefix ```rv_``` (example: ```rv_data```).
 - Buttons: name buttons with suffix ```_btn``` (example: ```run_model_btn```).
+- Modules: name of module with suffix ```_ui``` or ```_server``` (exmaple: ```zone_closure_ui``` and ```zone_closure_server```)
 
 ## 2. Code Modularity
 - Modularize logic: break code into small, reusable functions, especially if logic is reused across different parts of the app. For example, move data preprocessing into its own function in a separate R script in the ```/R``` folder.
@@ -18,8 +19,9 @@ This is a set of coding standards to follow to ensure that FishSET is well-organ
 - Use ```req()```: always check for the presence of input values using ```req()``` in server-side logic to ensure that no invalid inputs are processed.
 
 ## 4. UI Design
-- Use ```fluidPage``` and ```fluidRow```: make the UI responsive with ```fluidPage()``` and ```fluidRow()``` with columns to ensure proper layout in different screen sizes.
-- Keep UI clean and minimal: avoid overloading the user interface with too many elements. Only include essential inputs, outputs, and information.
+- Use ```bslib::page_fillable()```, ```bslib::page_fluid()``` ,```fluidRow```,  ```fillable = TRUE, fill = TRUE```: make the UI responsive with these functions to ensure proper layout in different screen sizes.
+- Keep UI clean and minimal: avoid overloading the user interface with too many elements. Only include essential inputs, outputs, and information. 
+- use CSS document to add themes and other styling elements
 - Use appropriate UI elements: choose the right UI element for the task. For example, UI input categories.
 
 ## 5. Performance Optimization
