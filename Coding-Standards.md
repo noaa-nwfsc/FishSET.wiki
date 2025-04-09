@@ -30,6 +30,7 @@ This is a set of coding standards to follow to ensure that FishSET is well-organ
 - Caching and memorization: use ```reactiveCache``` or similar strategies to cache expensive operations when the input parameters have not changed.
 - Avoid unnecessary ```render``` calls: don't wrap ```render*``` functions around things that don't need to be reactive, like static text.
 - Efficient state management: use ```reactiveVal()``` and ```reactiveValues()``` instead of re-triggering reactivity each time a value needs to be updated across the app.
+- For computationally expensive tasks that disable the shiny while running, use [ExtendedTask](https://shiny.posit.co/r/articles/improve/nonblocking/) to run the function in the background and allow users to continue in the app.
 
 ## 6. Code Documentation and Comments
 - Document your code: user clear and concise comments to explain sections of code, especially for complex logic. Use roxygen-style documentation for functions in separate files.
