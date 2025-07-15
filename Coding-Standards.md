@@ -49,3 +49,9 @@ This is a set of coding standards to follow to ensure that FishSET is well-organ
 - Use Git: this is essential for collaboration, tracking changes, and maintaining the app over time. Try to keep pull requests to a manageable size. If the changes made in a pull request are extensive it can be difficult to review. In this case, break up the pull request/issue into smaller sections.
 - Use ```.gitignore```: avoid committing large or unnecessary files like data files or temporary files created during development by adding them to ```.gitignore```.
 
+## 10. Unit Testing
+- Test files are located in the FishSET/tests/testthat folder - aim to have unit tests for each script in the R/ folder (and tests for each function in the script if there are multiple).
+- Test file naming convention is ```test-[rscript].R```. For example, the test file associated with the ```sql_functions.R``` script is ```test-sql_functions.R```. Files can be automatically generated and placed within the testthat folder by running the ```usethis::use_test("Rscript.R")``` function.
+- Shinytest2 tests are skipped during the automated R CMD check because the temporary testing environment is too restrictive. Run all unit tests including shinytest2 tests by running ```devtools::test()``` or click on test in the build tab in RStudio.
+- The ```test-shiny-app.R``` script in FishSET/tests/testthat run shiny tests defined in the FishSET/inst/ShinyFiles/MainApp/tests/testthat/test-shinytest2.R script. Add new shiny tests to ```test-shinytest2.R```, also any tests generated using ```shinytest2::record_test()``` will be automatically added to this file.
+
